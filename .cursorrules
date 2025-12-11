@@ -1,0 +1,163 @@
+# React Demo 项目 Cursor 规则
+
+## 项目技术栈
+
+### 核心框架
+- **React 18.3.1** - UI 框架
+- **TypeScript 5.5.4** - 类型系统
+- **Vite 5.4.2** - 构建工具和开发服务器
+
+### 路由和状态管理
+- **React Router DOM 6.26.0** - 客户端路由
+- **Zustand 4.5.5** - 轻量级状态管理
+- **TanStack React Query 5.59.0** - 服务端状态管理和数据获取
+
+### UI 和样式
+- **Tailwind CSS 3.4.7** - 实用优先的 CSS 框架
+- **tailwindcss-animate** - Tailwind 动画插件
+- **class-variance-authority** - 组件变体管理
+- **tailwind-merge** - Tailwind 类名合并工具
+- **clsx** - 条件类名工具
+- **lucide-react** - 图标库
+- **@radix-ui/react-slot** - Radix UI 基础组件
+
+### 表单处理
+- **React Hook Form 7.53.0** - 表单状态管理
+- **Zod 3.23.8** - Schema 验证
+- **@hookform/resolvers** - React Hook Form 验证器集成
+
+### 工具库
+- **dayjs 1.11.13** - 日期处理
+
+### 测试
+- **Jest 29.7.0** - 单元测试框架
+- **@testing-library/react** - React 组件测试工具
+- **@testing-library/jest-dom** - Jest DOM 匹配器
+- **@testing-library/user-event** - 用户交互模拟
+- **Playwright 1.48.0** - E2E 测试框架
+
+### 文档和开发工具
+- **Storybook 8.3.4** - 组件文档和开发环境
+- **ESLint** - 代码检查工具
+
+## 编码规范
+
+### TypeScript
+- 使用严格模式 (`strict: true`)
+- 禁止未使用的变量和参数 (`noUnusedLocals`, `noUnusedParameters`)
+- 使用路径别名 `@/*` 指向 `./src/*`
+- 优先使用函数式组件和 Hooks
+- 为所有 props 和函数参数定义类型
+- 使用 `interface` 定义对象类型，`type` 定义联合类型和工具类型
+
+### React 组件
+- 使用函数式组件，优先使用箭头函数
+- 组件文件名使用 PascalCase（如 `Button.tsx`）
+- 组件导出使用命名导出：`export const ComponentName`
+- 使用 React Hooks 进行状态管理和副作用处理
+- 遵循 React Hooks 规则（只在顶层调用，不在循环/条件中调用）
+- 使用 `React.memo` 优化性能（仅在必要时）
+- 使用 `useCallback` 和 `useMemo` 优化性能（仅在必要时）
+
+### 文件组织
+```
+src/
+  components/     # 可复用组件
+    ui/          # UI 基础组件（shadcn/ui 风格）
+  pages/         # 页面组件
+  stores/        # Zustand 状态管理
+  lib/           # 工具函数和配置
+  test/          # 测试工具和配置
+```
+
+### 样式规范
+- 使用 Tailwind CSS 进行样式编写
+- 使用 `cn()` 工具函数（来自 `lib/utils.ts`）合并类名
+- 使用 `class-variance-authority` 管理组件变体
+- 优先使用 Tailwind 工具类，避免自定义 CSS
+- 响应式设计使用 Tailwind 断点前缀（`sm:`, `md:`, `lg:`, `xl:`）
+
+### 状态管理
+- **服务端状态**: 使用 React Query (`@tanstack/react-query`)
+- **客户端状态**: 
+  - 简单状态使用 `useState`
+  - 复杂状态使用 Zustand
+  - 表单状态使用 React Hook Form
+
+### 表单处理
+- 使用 React Hook Form 管理表单状态
+- 使用 Zod 定义表单验证 schema
+- 使用 `@hookform/resolvers` 集成 Zod 验证器
+- 表单组件应包含错误处理和加载状态
+
+### 数据获取
+- 使用 React Query 进行数据获取和缓存
+- 定义清晰的 Query Key 结构
+- 使用 `useQuery` 获取数据，`useMutation` 处理变更
+- 实现适当的错误处理和加载状态
+
+### 测试
+- 单元测试：使用 Jest + Testing Library
+- E2E 测试：使用 Playwright
+- 组件测试：使用 Storybook
+- 测试文件命名：`*.test.tsx` 或 `*.spec.tsx`
+- 测试应覆盖核心功能和边界情况
+
+### 代码质量
+- 运行 `pnpm run lint` 确保代码符合 ESLint 规则
+- 保持函数简洁，单一职责
+- 使用有意义的变量和函数名
+- 添加必要的注释，解释复杂逻辑
+- 避免深层嵌套，优先使用早期返回
+
+### 性能优化
+- 使用 React.lazy 和 Suspense 进行代码分割
+- 合理使用 useMemo 和 useCallback
+- 避免在渲染函数中创建新对象/数组
+- 使用 React Query 的缓存机制减少不必要的请求
+
+### Git 提交
+- 提交信息使用中文或英文，保持清晰
+- 遵循约定式提交格式（可选）：`type(scope): description`
+
+## 包管理器
+
+- **pnpm** - 项目使用 pnpm 作为包管理器
+
+## 开发命令
+
+- `pnpm run dev` - 启动开发服务器
+- `pnpm run build` - 构建生产版本
+- `pnpm run lint` - 运行 ESLint 检查
+- `pnpm run test` - 运行单元测试
+- `pnpm run test:watch` - 监听模式运行测试
+- `pnpm run test:coverage` - 生成测试覆盖率报告
+- `pnpm run test:e2e` - 运行 E2E 测试
+- `pnpm run test:e2e:ui` - 运行 E2E 测试（UI 模式）
+- `pnpm run storybook` - 启动 Storybook
+- `pnpm run build-storybook` - 构建 Storybook
+
+## Git 提交
+- 提交信息使用英文，简洁明了
+- 遵循约定式提交格式：`type: description`
+- 类型：
+  - feat: 新功能
+  - fix: 修复问题
+  - chore: 构建过程或辅助工具的变动
+  - docs: 文档变动
+  - style: 样式变动
+  - refactor: 重构代码
+  - perf: 性能优化
+  - test: 测试变动
+  - build: 构建变动
+  - ci: 持续集成变动
+  - revert: 回退
+  
+## 注意事项
+
+1. 所有新组件应包含相应的测试
+2. 复杂组件应在 Storybook 中创建 story
+3. 使用 TypeScript 严格模式，避免使用 `any` 类型
+4. 遵循 React 最佳实践和性能优化建议
+5. 保持代码简洁、可读、可维护
+
